@@ -29,7 +29,7 @@ class TurnoPaciente:
     self.__prioritaria = prioritaria  # Lógico (bool)
     self.__codigo_triaje = codigo_triaje  # Carácter (char simulado de len 1)
 
-  # Getters (Acceso controlado a atributos privados)
+
   def get_cedula(self) -> str:
     return self.__cedula
 
@@ -57,7 +57,7 @@ class TurnoPaciente:
   def get_codigo_triaje(self) -> str:
     return self.__codigo_triaje
 
-  # Setters con validación básica
+
   def set_valor_consulta(self, nuevo_valor: float):
     if nuevo_valor >= 0:
       self.__valor_consulta = nuevo_valor
@@ -73,25 +73,24 @@ class SistemaClinica:
     self.__capacidad = capacidad_maxima
     self.__contador = 0
 
-    # VECTOR ESTÁTICO de objetos TurnoPaciente (usando ctypes para evitar listas dinámicas)
+
     TipoVectorTurnos = ctypes.py_object * self.__capacidad
     self.__vector_turnos = TipoVectorTurnos()
     for i in range(self.__capacidad):
       self.__vector_turnos[i] = None
 
-    # VECTORES ESTÁTICOS auxiliares para cabeceras de la matriz
     TipoDias = ctypes.py_object * 5
     self.__dias = TipoDias("Lunes", "Martes", "Miércoles", "Jueves", "Viernes")
 
     TipoHoras = ctypes.py_object * 4
     self.__horas = TipoHoras("08:00", "10:00", "14:00", "16:00")
 
-    # MATRIZ ESTÁTICA 5x4 (5 días x 4 horarios) de enteros (0 = Libre, 1 = Ocupado)
+
     FilaMatriz = ctypes.c_int * 4
     MatrizHorarios = FilaMatriz * 5
     self.__matriz_disponibilidad = MatrizHorarios()
 
-    # Inicializar matriz en 0 (Disponible)
+
     for f in range(5):
       for c in range(4):
         self.__matriz_disponibilidad[f][c] = 0
@@ -101,7 +100,7 @@ class SistemaClinica:
     while True:
       try:
         entrada = input(mensaje).strip()
-        # CONVERSIÓN DE TIPOS explícita: str -> int
+
         valor = int(entrada)
         if minimo <= valor <= maximo:
           return valor
@@ -113,7 +112,7 @@ class SistemaClinica:
     while True:
       try:
         entrada = input(mensaje).strip()
-        # CONVERSIÓN DE TIPOS explícita: str -> float
+
         valor = float(entrada)
         if valor > 0:
           return valor
@@ -125,7 +124,7 @@ class SistemaClinica:
     while True:
       entrada = input(mensaje).strip().upper()
       if len(entrada) == 1 and entrada in ("A", "B", "C"):
-        # CONVERSIÓN DE TIPOS: str -> c_char (carácter de 1 byte) -> str
+
         char_c = ctypes.c_char(entrada.encode("utf-8"))
         return char_c.value.decode("utf-8")
       print(
